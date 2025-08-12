@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background-image 0.5s ease, background-color 0.5s ease;
+            color: white;
+            text-shadow: 2px 2px 4px #000000;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        input, button {
+            padding: 12px 20px;
+            font-size: 1em;
+            margin: 8px;
+            border-radius: 10px;
+            border: none;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            width: 80%;
+            max-width: 300px;
+        }
+        
+        button {
+            cursor: pointer;
+            background-color: #ff6b6b;
+            color: white;
+            transition: transform 0.2s;
+        }
+        
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        .no-btn {
+            position: fixed !important;
+            padding: 4px 8px !important;
+            font-size: 0.7em !important;
+            background-color: #ff3333 !important;
+            transition: all 0.1s linear !important;
+            width: 50px !important;
+            z-index: 1000;
+            border: 2px solid white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: fall 5s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Orbit animation */
+        .orbit-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: auto;
+        }
+        
+        .cat-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            animation: glowPulse 2s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from { box-shadow: 0 0 10px white; }
+            to { box-shadow: 0 0 25px gold; }
+        }
+        
+        .orbit-face {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin: -35px;
+            transform-origin: -130px 0;
+            border: 2px solid white;
+            animation: orbit 6s linear infinite;
+        }
+        
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(130px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(130px) rotate(-360deg); }
+        }
+        
+        /* Final screen specific */
+        #final-screen {
+            background: linear-gradient(270deg, #000000, #1a1a40, #4b0082);
+            background-size: 600% 600%;
+            animation: gradientShift 10s ease infinite;
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Star effect */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.2; }
+        }
+
+        /* Messages */
+        #angry-message {
+            font-size: 1.2em;
+            margin-top: 10px;
+            color: #ff4d4d;
+            font-weight: bold;
+            display: none;
+        }
+        #write-bengali {
+            color: #ffd633;
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body style="background-image: url('bg1.jpg');">
+
+    <!-- Screen 1 -->
+    <div id="screen1" class="container">
+        <h1>বিশ্বের সবচেয়ে স্মার্ট এবং কুল মানুষ কে?</h1>
+        <input type="text" id="answer1" placeholder="এখানে লিখুন..." autocapitalize="words">
+        <button onclick="checkAnswer1()">জমা দিন</button>
+        <div id="write-bengali">বাংলায় লিখো!</div>
+        <div id="angry-message">আবার চেষ্টা করুন 😾</div>
+    </div>
+    
+    <!-- Screen 2 -->
+    <div id="screen2" class="container hidden">
+        <h1>এই বছর কি প্রেমিক বানাবে?</h1>
+        <div class="btn-container">
+            <button id="yes-btn" onclick="answerYes()">হ্যাঁ, অবশ্যই!</button>
+            <button id="no-btn" class="no-btn" ontouchstart="moveNoButton(event)" onclick="moveNoButton(event)">না</button>
+        </div>
+    </div>
+    
+    <!-- Final Screen -->
+    <div id="final-screen" class="container hidden">
+        <div class="orbit-container">
+            <img src="cat.JPG" alt="My Cat" class="cat-img">
+            <img src="face.JPG" alt="Her Face" class="orbit-face">
+        </div>
+        <h1 style="margin-top: 20px;">Happy Birthday Joj Sahib 🎉</h1>
+    </div>
+
+    <script>
+        const backgrounds = [
+            "bg1.jpg", // First page
+            "bg2.jpg"  // Second page
+        ];
+
+        function checkAnswer1() {
+            const answer = document.getElementById("answer1").value.trim();
+            const writeBengali = document.getElementById("write-bengali");
+            const angryMessage = document.getElementById("angry-message");
+
+            writeBengali.style.display = "none";
+            angryMessage.style.display = "none";
+
+            if (/^[a-zA-Z\s]+$/.test(answer)) {
+                writeBengali.style.display = "block";
+                return;
+            }
+
+            if (answer !== "সাগর") {
+                angryMessage.style.display = "block";
+                return;
+            }
+
+            document.body.style.backgroundImage = `url(${backgrounds[1]})`;
+            document.getElementById("screen1").classList.add("hidden");
+            document.getElementById("screen2").classList.remove("hidden");
+        }
+        
+        function moveNoButton(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+            }
+            const noBtn = document.getElementById("no-btn");
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const btnWidth = 50;
+            const btnHeight = 30;
+            const safeX = Math.random() * (viewportWidth - btnWidth - 20) + 10;
+            const safeY = Math.random() * (viewportHeight - btnHeight - 20) + 10;
+            noBtn.style.left = `${safeX}px`;
+            noBtn.style.top = `${safeY}px`;
+        }
+        
+        function answerYes() {
+            document.body.style.backgroundImage = "none";
+            document.body.style.backgroundColor = "black";
+            document.getElementById("screen2").classList.add("hidden");
+            document.getElementById("final-screen").classList.remove("hidden");
+            createConfetti();
+            createStars(40);
+        }
+        
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement("div");
+                confetti.className = "confetti";
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.top = "-10px";
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = `${Math.random() * 8 + 4}px`;
+                confetti.style.height = confetti.style.width;
+                confetti.style.animationDelay = `${Math.random() * 3}s`;
+                document.body.appendChild(confetti);
+            }
+        }
+
+        function createStars(count) {
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement("div");
+                star.className = "star";
+                star.style.width = `${Math.random() * 3 + 1}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                document.getElementById("final-screen").appendChild(star);
+            }
+        }
+    </script>
+</body>
+</html>
